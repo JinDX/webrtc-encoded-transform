@@ -1181,7 +1181,8 @@ The <dfn abstract-op>generate key frame algorithm</dfn>, given |promise|, |frame
     1. If |encoder|.`[[pendingKeyFrameTasks]]` is undefined, initialize |encoder|.`[[pendingKeyFrameTasks]]` to an empty set.
     1. Let |layersToRequest| be a [=list/clone=] of |layers|.
     1. [=list/Remove=] from |layersToRequest| all layers already [=list/contained|found=] in the `[[layers]]` of any task in |encoder|.`[[pendingKeyFrameTasks]]`.
-    1. Create a pending key frame task called |task| with |task|.`[[layers]]` set to |layers| and |task|.`[[promise]]` set to |promise|.
+    1. Let |layersToWaitFor| be |layersToRequest| if it is not empty, or |layers| otherwise.
+    1. Create a pending key frame task called |task| with |task|.`[[layers]]` set to |layersToWaitFor| and |task|.`[[promise]]` set to |promise|.
     1. [=set/Append=] |task| to |encoder|.`[[pendingKeyFrameTasks]]`.
     1. For each |layer| in |layersToRequest| (if any), instruct |encoder| to generate a key frame for its
         next provided video frame to that |layer|.
