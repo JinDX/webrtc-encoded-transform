@@ -1194,9 +1194,9 @@ For any [=encoder=] associated with an {{RTCRtpScriptTransformer}} |transformer|
     1. If |frame| was generated for a layer [=list/contained=] in |task|.`[[layers]]`,
         then run the following steps:
         1. [=list/Remove=] that layer from |task|.`[[layers]]`.
-        1. If |task|.`[[layers]]` is now empty, then run the following steps:
-            1. [=set/Remove=] |task| from |encoder|.`[[pendingKeyFrameTasks]]`.
-            1. [=Resolve=] |task|.`[[promise]]` with undefined.
+        1. If |task|.`[[layers]]` is now empty, then [=list/remove=] |task| from
+            |encoder|.`[[pendingKeyFrameTasks]]`.
+        1. [=Resolve=] |task|.`[[promise]]` with undefined.
 
 By resolving the promises just before enqueuing the corresponding key frame in a {{RTCRtpScriptTransformer}}'s readable,
 the resolution callbacks of the promises are always executed just before the corresponding key frame is exposed.
